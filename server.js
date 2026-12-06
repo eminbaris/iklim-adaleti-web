@@ -5482,6 +5482,23 @@ const DEFAULT_SIGNATORIES = [
     "date": "2026-11-14",
     "type": "institutional",
     "emailVerified": true
+  },
+  {
+    "id": "sig-1795067818665",
+    "name": "Hasan Cengiz Yazar",
+    "city": "Balıkesir",
+    "date": "2026-11-19",
+    "type": "individual",
+    "emailVerified": true
+  },
+  {
+    "id": "sig-1795088843956",
+    "name": "Kadrye Bakşi",
+    "organization": "Emekli Sosyal Hizmet Uzmanı",
+    "city": "Mugla",
+    "date": "2026-11-19",
+    "type": "individual",
+    "emailVerified": true
   }
 ];
 
@@ -6891,12 +6908,14 @@ function createServer() {
     const today = new Date().toISOString().split('T')[0];
     const staticPages = [
       { loc: 'https://iklimadaleti.org/', priority: '1.0', changefreq: 'daily' },
-      { loc: 'https://iklimadaleti.org/program', priority: '0.98', changefreq: 'daily' },
-      { loc: 'https://iklimadaleti.org/basin-aciklamalari', priority: '0.95', changefreq: 'daily' },
+      { loc: 'https://iklimadaleti.org/sonuc-bildirgesi', priority: '0.99', changefreq: 'daily' },
+      { loc: 'https://iklimadaleti.org/declaration', priority: '0.99', changefreq: 'daily' },
+      { loc: 'https://iklimadaleti.org/sonuc-bildirgeleri', priority: '0.95', changefreq: 'daily' },
+      { loc: 'https://iklimadaleti.org/program', priority: '0.92', changefreq: 'weekly' },
+      { loc: 'https://iklimadaleti.org/basin-aciklamalari', priority: '0.9', changefreq: 'weekly' },
       { loc: 'https://iklimadaleti.org/etkinlikler', priority: '0.9', changefreq: 'daily' },
       { loc: 'https://iklimadaleti.org/forumlar', priority: '0.9', changefreq: 'daily' },
       { loc: 'https://iklimadaleti.org/politika-program', priority: '0.8', changefreq: 'weekly' },
-      { loc: 'https://iklimadaleti.org/sonuc-bildirgeleri', priority: '0.8', changefreq: 'weekly' },
       { loc: 'https://iklimadaleti.org/calisma-gruplari', priority: '0.7', changefreq: 'weekly' }
     ];
     const eventPages = (cms.events || []).map((ev) => ({
@@ -7091,18 +7110,43 @@ ${urlsXml}
           )
           .join('');
         routeBodyHtml = `<section><h1>${escapeHtml(pageTitle)}</h1><p>${escapeHtml(pageDesc)}</p>${policiesListHtml}</section>`;
-      } else if (cleanPath === '/sonuc-bildirgeleri') {
-        pageTitle = 'Sonuç Bildirgeleri (Samsun, İzmir, Antalya) | COP31’e Doğru İklim Adaleti Forumu';
+      } else if (cleanPath === '/declaration' || cleanPath === '/final-declaration') {
+        if (cleanPath === '/final-declaration') {
+          return res.redirect(301, 'https://iklimadaleti.org/declaration');
+        }
+        pageTitle =
+          'Final Declaration of the International Climate Justice Forum (15–17 November 2026, Antalya) | Climate Justice Forum';
         pageDesc =
-          'Samsun (17 Ekim 2026), İzmir (10 Haziran 2026) ve Antalya (28 Ocak 2026) İklim Adaleti Forumları sonuç bildirgeleri ve ortak deklarasyon metinleri.';
-        pageUrl = 'https://iklimadaleti.org/sonuc-bildirgeleri';
+          'At the Threshold of Our Times, on the Side of Life: A Common Struggle for Climate Justice, from the Local to the Global! Full 76-article Final Declaration in English and Turkish.';
+        pageUrl = 'https://iklimadaleti.org/declaration';
+        pageImage =
+          'https://iklimadaleti.org/uploads/uluslararasi-iklim-adaleti-forumu-sonuc-bildirgesi-kapak.jpg';
+        routeBodyHtml = `<article><h1>FINAL DECLARATION OF THE INTERNATIONAL CLIMATE JUSTICE FORUM (15–17 November 2026 / ANTALYA)</h1><h2>At the Threshold of Our Times, on the Side of Life: A Common Struggle for Climate Justice, from the Local to the Global!</h2><img src="${escapeHtml(pageImage)}" alt="Final Declaration of the International Climate Justice Forum" /><p>The International Climate Justice Forum, held in Antalya on 15–17 November 2026, has concluded. COP31 is over. The struggle continues! We will defend life and build our future together!</p><p><a href="https://iklimadaleti.org/uploads/international-climate-justice-forum-final-declaration-en.pdf">Download Full Final Declaration PDF (English)</a> | <a href="https://iklimadaleti.org/sonuc-bildirgesi">Türkçe Sonuç Bildirgesi</a></p></article>`;
+      } else if (
+        cleanPath === '/sonuc-bildirgeleri' ||
+        cleanPath === '/sonuc-bildirgesi' ||
+        cleanPath === '/bildirge'
+      ) {
+        if (cleanPath === '/bildirge') {
+          return res.redirect(301, 'https://iklimadaleti.org/sonuc-bildirgesi');
+        }
+        pageTitle =
+          'Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi (15–16–17 Kasım 2026, Antalya) | İklim Adaleti Forumu';
+        pageDesc =
+          'Zamanın Eşiğinde, Yaşamın Tarafında: Yerellerden Evrensele İklim Adaleti İçin Ortak Mücadele! 76 maddelik Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi (TR / EN) ve yerel forum sonuç bildirgeleri.';
+        pageUrl =
+          cleanPath === '/sonuc-bildirgesi'
+            ? 'https://iklimadaleti.org/sonuc-bildirgesi'
+            : 'https://iklimadaleti.org/sonuc-bildirgeleri';
+        pageImage =
+          'https://iklimadaleti.org/uploads/uluslararasi-iklim-adaleti-forumu-sonuc-bildirgesi-kapak.jpg';
         const declListHtml = (cms.declarations || [])
           .map(
             (d) =>
               `<article><h2>${escapeHtml(d.title)} (${escapeHtml(d.date || '')})</h2><p>${escapeHtml(d.excerpt || '')}</p>${Array.isArray(d.content) ? d.content.map((c) => `<p>${escapeHtml(c)}</p>`).join('') : ''}</article>`
           )
           .join('');
-        routeBodyHtml = `<section><h1>${escapeHtml(pageTitle)}</h1><p>${escapeHtml(pageDesc)}</p>${declListHtml}</section>`;
+        routeBodyHtml = `<section><h1>ULUSLARARASI İKLİM ADALETİ FORUMU SONUÇ BİLDİRGESİ (15–16–17 Kasım 2026 / ANTALYA)</h1><h2>Zamanın Eşiğinde, Yaşamın Tarafında: Yerellerden Evrensele İklim Adaleti İçin Ortak Mücadele!</h2><img src="${escapeHtml(pageImage)}" alt="Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi" /><p>COP31 bitti, mücadele sürüyor! Yaşamı savunacağız, geleceğimizi birlikte kuracağız!</p><p><a href="https://iklimadaleti.org/uploads/uluslararasi-iklim-adaleti-forumu-sonuc-bildirgesi-tr.pdf">Sonuç Bildirgesi PDF İndir (TR)</a> | <a href="https://iklimadaleti.org/declaration">Read Final Declaration in English</a></p>${declListHtml}</section>`;
       } else if (cleanPath === '/calisma-gruplari') {
         pageTitle = 'Çalışma Grupları | COP31’e Doğru İklim Adaleti Forumu';
         pageDesc =

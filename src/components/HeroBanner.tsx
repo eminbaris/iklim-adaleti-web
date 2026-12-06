@@ -20,6 +20,10 @@ import {
 import ForumLogo from './ForumLogo.tsx';
 import { Signatory } from '../types.ts';
 import { CALL_TEXT_FULL } from '../data/forumData.ts';
+import {
+  DeclarationLang,
+  FINAL_DECLARATION_COVER_IMAGE
+} from '../data/finalDeclarationData.ts';
 
 interface HeroBannerProps {
   onOpenSignModal: () => void;
@@ -28,6 +32,7 @@ interface HeroBannerProps {
   onExploreForums: () => void;
   onExploreWorkingGroups: () => void;
   onExploreDeclarations: () => void;
+  onOpenFinalDeclaration?: (lang: DeclarationLang) => void;
   onExplorePolicies?: () => void;
   onExploreEvents?: () => void;
   onExplorePressReleases?: () => void;
@@ -41,6 +46,7 @@ export default function HeroBanner({
   onExploreForums,
   onExploreWorkingGroups,
   onExploreDeclarations,
+  onOpenFinalDeclaration,
   onExplorePolicies,
   onExploreEvents,
   onExplorePressReleases,
@@ -124,10 +130,10 @@ export default function HeroBanner({
               <button
                 type="button"
                 onClick={onOpenSolidarityPopup}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#D96818] hover:bg-[#b85612] text-white shadow-xs text-xs font-extrabold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0B4F71] hover:bg-[#083B54] text-white shadow-xs text-xs font-extrabold transition-colors cursor-pointer"
               >
-                <Megaphone className="w-3.5 h-3.5" />
-                <span>Dayanışma Çağrısı (Duyuru)</span>
+                <Megaphone className="w-3.5 h-3.5 text-amber-300" />
+                <span>Uluslararası Forum Sonuç Bildirgesi (TR / EN)</span>
               </button>
             )}
           </div>
@@ -142,6 +148,60 @@ export default function HeroBanner({
               <MapPin className="w-3.5 h-3.5 text-[#0B4F71]" />
               <span>Antalya</span>
             </span>
+          </div>
+        </div>
+
+        {/* Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi (TR / EN) Featured Banner on Anasayfa */}
+        <div className="mb-5 bg-gradient-to-r from-[#0B4F71] via-[#13425A] to-[#1F3A33] text-white rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <img
+              src={FINAL_DECLARATION_COVER_IMAGE}
+              alt="Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi"
+              onClick={() =>
+                onOpenFinalDeclaration ? onOpenFinalDeclaration('tr') : onExploreDeclarations()
+              }
+              className="w-28 sm:w-28 h-36 object-cover rounded-xl border-2 border-white/30 bg-white cursor-pointer shrink-0 shadow-md"
+            />
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 uppercase tracking-wide">
+                  <span>Yeni · Sonuç Bildirgesi</span>
+                </span>
+                <span className="text-sky-200">
+                  15–16–17 Kasım 2026 · Antalya (76 Madde · 11 Bölüm)
+                </span>
+              </div>
+              <h2 className="font-serif text-lg sm:text-xl font-extrabold text-white leading-snug">
+                Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi Yayında!
+              </h2>
+              <p className="text-xs sm:text-sm text-sky-100/95 leading-relaxed max-w-2xl">
+                <strong>Zamanın Eşiğinde, Yaşamın Tarafında:</strong> Yerellerden Evrensele İklim Adaleti İçin Ortak Mücadele! —{' '}
+                <em className="text-amber-200">“COP31 bitti, mücadele sürüyor!”</em>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap sm:flex-nowrap lg:flex-col xl:flex-row items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenFinalDeclaration ? onOpenFinalDeclaration('tr') : onExploreDeclarations()
+              }
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+            >
+              <span>🇹🇷 Sonuç Bildirgesini Oku (TR)</span>
+              <span>→</span>
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onOpenFinalDeclaration ? onOpenFinalDeclaration('en') : onExploreDeclarations()
+              }
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              <span>🌐 Final Declaration (EN)</span>
+              <span>→</span>
+            </button>
           </div>
         </div>
 

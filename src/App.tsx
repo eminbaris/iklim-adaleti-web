@@ -32,6 +32,7 @@ import {
   INITIAL_EVENTS
 } from './data/forumData.ts';
 import { Article, WorkingGroup, ForumEvent, Signatory } from './types.ts';
+import { DeclarationLang } from './data/finalDeclarationData.ts';
 
 const STORAGE_KEY = 'iklimadaleti_verified_signatories_v1';
 
@@ -46,12 +47,18 @@ const SECTION_LABELS: Record<string, string> = {
   'etkinlik-takvimi': 'Etkinlik Takvimi'
 };
 
-function resolveRouteFromLocation(): { section: string; eventSlug: string | null } {
+function resolveRouteFromLocation(): {
+  section: string;
+  eventSlug: string | null;
+  lang?: DeclarationLang;
+} {
   if (typeof window === 'undefined') {
-    return { section: 'anasayfa', eventSlug: null };
+    return { section: 'anasayfa', eventSlug: null, lang: 'tr' };
   }
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const hash = window.location.hash.replace(/^#/, '');
+  const searchParams = new URLSearchParams(window.location.search);
+  const queryLang = searchParams.get('lang') === 'en' ? 'en' : undefined;
 
   if (path.startsWith('/etkinlikler/') || path.startsWith('/etkinlik/') || path.startsWith('/etkinlik-takvimi/')) {
     const parts = path.split('/').filter(Boolean);
@@ -74,14 +81,22 @@ function resolveRouteFromLocation(): { section: string; eventSlug: string | null
   if (path === '/calisma-gruplari' || hash === 'calisma-gruplari') {
     return { section: 'calisma-gruplari', eventSlug: null };
   }
-  if (path === '/sonuc-bildirgeleri' || hash === 'sonuc-bildirgeleri') {
-    return { section: 'sonuc-bildirgeleri', eventSlug: null };
+  if (path === '/declaration' || path === '/final-declaration') {
+    return { section: 'sonuc-bildirgeleri', eventSlug: null, lang: 'en' };
+  }
+  if (
+    path === '/sonuc-bildirgeleri' ||
+    path === '/sonuc-bildirgesi' ||
+    path === '/bildirge' ||
+    hash === 'sonuc-bildirgeleri'
+  ) {
+    return { section: 'sonuc-bildirgeleri', eventSlug: null, lang: queryLang || 'tr' };
   }
   if (path === '/politika-program' || path === '/politika' || hash === 'politika-program') {
     return { section: 'politika-program', eventSlug: null };
   }
 
-  return { section: 'anasayfa', eventSlug: null };
+  return { section: 'anasayfa', eventSlug: null, lang: queryLang || 'tr' };
 }
 
 const OBSOLETE_DUPLICATE_IDS = new Set([
@@ -292,6 +307,9 @@ export default function App() {
   const [legalModalTab, setLegalModalTab] = useState<'kvkk' | 'cookies' | null>(null);
 
   const [activeSection, setActiveSection] = useState<string>(() => resolveRouteFromLocation().section);
+  const [declarationLang, setDeclarationLang] = useState<DeclarationLang>(
+    () => resolveRouteFromLocation().lang || 'tr'
+  );
   const [selectedEventSlug, setSelectedEventSlug] = useState<string | null>(
     () => resolveRouteFromLocation().eventSlug
   );
@@ -480,6 +498,7 @@ export default function App() {
       const route = resolveRouteFromLocation();
       setActiveSection(route.section);
       setSelectedEventSlug(route.eventSlug);
+      if (route.lang) setDeclarationLang(route.lang);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', syncFromUrl);
@@ -495,10 +514,11 @@ export default function App() {
     const baseTitle = 'COP31’e Doğru İklim Adaleti Forumu – iklimadaleti.org';
     const sectionPaths: Record<string, string> = {
       anasayfa: '/',
+      program: '/program',
       'basin-aciklamalari': '/basin-aciklamalari',
       forumlar: '/forumlar',
       'calisma-gruplari': '/calisma-gruplari',
-      'sonuc-bildirgeleri': '/sonuc-bildirgeleri',
+      'sonuc-bildirgeleri': declarationLang === 'en' ? '/declaration' : '/sonuc-bildirgeleri',
       'politika-program': '/politika-program',
       'etkinlik-takvimi': '/etkinlikler'
     };
@@ -536,6 +556,11 @@ export default function App() {
         canonicalPath = `/etkinlikler/${encodeURIComponent(selectedEventSlug)}`;
         document.title = `Etkinlik Detayı | ${baseTitle}`;
       }
+    } else if (activeSection === 'sonuc-bildirgeleri') {
+      document.title =
+        declarationLang === 'en'
+          ? 'Final Declaration of the International Climate Justice Forum (15–17 November 2026, Antalya)'
+          : 'Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi (15–16–17 Kasım 2026, Antalya) | İklim Adaleti Forumu';
     } else if (activeSection !== 'anasayfa' && SECTION_LABELS[activeSection]) {
       document.title = `${SECTION_LABELS[activeSection]} | ${baseTitle}`;
     } else {
@@ -551,7 +576,28 @@ export default function App() {
     if (ogUrlEl) {
       ogUrlEl.setAttribute('content', fullCanonical);
     }
-  }, [activeSection, selectedEventSlug, events]);
+  }, [activeSection, selectedEventSlug, events, declarationLang]);
+
+  const handleOpenFinalDeclaration = (lang: DeclarationLang) => {
+    setDeclarationLang(lang);
+    setActiveSection('sonuc-bildirgeleri');
+    setSelectedEventSlug(null);
+    const targetPath = lang === 'en' ? '/declaration' : '/sonuc-bildirgesi';
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleChangeDeclarationLang = (lang: DeclarationLang) => {
+    setDeclarationLang(lang);
+    if (typeof window !== 'undefined' && activeSection === 'sonuc-bildirgeleri') {
+      const targetPath = lang === 'en' ? '/declaration' : '/sonuc-bildirgesi';
+      if (window.location.pathname !== targetPath) {
+        window.history.replaceState({}, '', targetPath);
+      }
+    }
+  };
 
   const handleNavigate = (sectionId: string, path: string) => {
     setActiveSection(sectionId);
@@ -652,6 +698,7 @@ export default function App() {
             onExploreForums={() => handleNavigate('forumlar', '/forumlar')}
             onExploreWorkingGroups={() => handleNavigate('calisma-gruplari', '/calisma-gruplari')}
             onExploreDeclarations={() => handleNavigate('sonuc-bildirgeleri', '/sonuc-bildirgeleri')}
+            onOpenFinalDeclaration={handleOpenFinalDeclaration}
             onExplorePolicies={() => handleNavigate('politika-program', '/politika-program')}
             onExploreEvents={() => handleNavigate('etkinlik-takvimi', '/etkinlikler')}
             onExplorePressReleases={() => handleNavigate('basin-aciklamalari', '/basin-aciklamalari')}
@@ -691,6 +738,8 @@ export default function App() {
             declarations={declarations}
             onReadFull={(art) => setSelectedArticle(art)}
             onOpenSignModal={() => setSignModalOpen(true)}
+            lang={declarationLang}
+            onChangeLang={handleChangeDeclarationLang}
           />
         )}
 
@@ -725,6 +774,7 @@ export default function App() {
       <SolidarityPopupModal
         isOpen={solidarityPopupOpen}
         onClose={() => setSolidarityPopupOpen(false)}
+        onOpenDeclaration={handleOpenFinalDeclaration}
         onOpenProgram={() => handleNavigate('program', '/program')}
       />
 

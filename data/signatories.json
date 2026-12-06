@@ -5457,5 +5457,22 @@
     "date": "2026-11-14",
     "type": "institutional",
     "emailVerified": true
+  },
+  {
+    "id": "sig-1795067818665",
+    "name": "Hasan Cengiz Yazar",
+    "city": "Balıkesir",
+    "date": "2026-11-19",
+    "type": "individual",
+    "emailVerified": true
+  },
+  {
+    "id": "sig-1795088843956",
+    "name": "Kadrye Bakşi",
+    "organization": "Emekli Sosyal Hizmet Uzmanı",
+    "city": "Mugla",
+    "date": "2026-11-19",
+    "type": "individual",
+    "emailVerified": true
   }
 ]

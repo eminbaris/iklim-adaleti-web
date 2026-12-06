@@ -19,11 +19,15 @@ import {
 } from 'lucide-react';
 import { Article } from '../types.ts';
 import { getYoutubeEmbedUrl } from './ArticleModal.tsx';
+import FinalDeclarationReader from './FinalDeclarationReader.tsx';
+import { DeclarationLang, FINAL_DECLARATION_DATA } from '../data/finalDeclarationData.ts';
 
 interface SonucBildirgesiSectionProps {
   declarations?: Article[];
   onReadFull: (article: Article) => void;
   onOpenSignModal: () => void;
+  lang?: DeclarationLang;
+  onChangeLang?: (lang: DeclarationLang) => void;
 }
 
 const DECLARATION_SECTION_HEADINGS = new Set([
@@ -103,11 +107,19 @@ export function renderFormattedDeclarationParagraph(paragraph: string, idx: numb
 
 export default function SonucBildirgesiSection({
   declarations = [],
-  onReadFull
+  onReadFull,
+  onOpenSignModal,
+  lang: controlledLang,
+  onChangeLang
 }: SonucBildirgesiSectionProps) {
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
-    'decl-samsun-2026-10-17': true
-  });
+  const [internalLang, setInternalLang] = useState<DeclarationLang>('tr');
+  const activeLang = controlledLang ?? internalLang;
+  const handleLangSwitch = (next: DeclarationLang) => {
+    setInternalLang(next);
+    if (onChangeLang) onChangeLang(next);
+  };
+
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const toggleExpand = (id: string) => {
@@ -128,22 +140,34 @@ export default function SonucBildirgesiSection({
       className="py-12 sm:py-16 bg-white border-b border-stone-200 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="pb-6 border-b border-stone-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        {/* ANA VİTRİN: Uluslararası İklim Adaleti Forumu Sonuç Bildirgesi (15-16-17 Kasım 2026, TR & EN) */}
+        <FinalDeclarationReader
+          lang={activeLang}
+          onChangeLang={handleLangSwitch}
+          onOpenSignModal={onOpenSignModal}
+        />
+
+        {/* YEREL VE BÖLGESEL FORUM SONUÇ BİLDİRGELERİ ARŞİVİ */}
+        <div className="pt-8 border-t-2 border-stone-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-[#0B4F71] block mb-1.5">
-              Ortak Deklarasyonlar & Belgeler
+              {activeLang === 'en'
+                ? 'Joint Declarations & Regional Documents'
+                : 'Ortak Deklarasyonlar & Yerel Belgeler'}
             </span>
             <h2
               id="declaration-heading"
               className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight"
             >
-              Sonuç Bildirgeleri
+              {FINAL_DECLARATION_DATA[activeLang].ui.otherDeclarationsHeading}
             </h2>
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stone-100 text-stone-600 text-xs font-semibold">
             <RefreshCw className="w-3.5 h-3.5 text-[#0B4F71]" />
             <span>
-              {declarations.length > 0 ? `${declarations.length} Bildirge` : 'Güncelleniyor'}
+              {declarations.length > 0
+                ? `${declarations.length + 1} ${activeLang === 'en' ? 'Declarations' : 'Bildirge'}`
+                : 'Güncelleniyor'}
             </span>
           </span>
         </div>
