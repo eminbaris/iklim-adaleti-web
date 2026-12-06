@@ -286,11 +286,12 @@ const DEFAULT_SIGNATORIES = [
   {
     "id": "sig-rec-veli-bingoltekin",
     "name": "Veli Bingöltekin",
-    "organization": "Araştırmacı / Yazar",
-    "city": "",
-    "date": "2026-10-17",
+    "organization": "Araştırmacı yazar",
+    "city": "İzmir",
+    "date": "2026-12-06",
     "type": "individual",
-    "emailVerified": true
+    "emailVerified": true,
+    "message": "Hakikat"
   },
   {
     "id": "sig-rec-baris-keskinkilic",
@@ -1148,11 +1149,11 @@ const DEFAULT_SIGNATORIES = [
   },
   {
     "id": "sig-1792269083629",
-    "name": "CENGİZ ŞAHİN",
+    "name": "Cengiz Şahin",
     "organization": "Mühendis",
-    "city": "SAMSUN",
-    "message": "Yerel Kiyafetler ile davet gönderin. Ben 8 köşeli Çarşamba Kasketli geleceğim 😊",
-    "date": "2026-10-17",
+    "city": "Samsun",
+    "message": "Yereller olarak biz de varız..",
+    "date": "2026-12-06",
     "type": "individual",
     "emailVerified": true
   },
@@ -2333,11 +2334,11 @@ const DEFAULT_SIGNATORIES = [
   },
   {
     "id": "sig-1792336880985",
-    "name": "Yasemin sağlam",
+    "name": "Yasemin Sağlam",
     "organization": "Danıiman",
     "city": "İzmir",
-    "message": "Ne ülkemizi ne de ekolojimizi sermayeye teslim etmeyeceğiz.",
-    "date": "2026-10-18",
+    "message": "Yan yana durarak bu mücadeleyi büyütebiliriz.",
+    "date": "2026-12-06",
     "type": "individual",
     "emailVerified": true
   },
@@ -4475,7 +4476,7 @@ const DEFAULT_SIGNATORIES = [
     "name": "Neziha Özdemir",
     "organization": "Emekli",
     "city": "Bursa",
-    "message": "Doğa olmadan biz olamayız.Fakat biz olmadan Doğa çok güzel olur.Onun için farkına varalım.",
+    "message": "Doğa olmadan biz olamayız.Fakat biz olmadan Doğa çok güzel olur.Onun için fark��na varalım.",
     "date": "2026-10-20",
     "type": "individual",
     "emailVerified": true
@@ -5499,6 +5500,43 @@ const DEFAULT_SIGNATORIES = [
     "date": "2026-11-19",
     "type": "individual",
     "emailVerified": true
+  },
+  {
+    "id": "sig-1796557678154",
+    "name": "Sinan Niron",
+    "organization": "Eskişehir Doğa ve Yaşam Platformu",
+    "city": "Eskişehir",
+    "message": "Havama, suyuma, toprağıma dokunma ‼️",
+    "date": "2026-12-06",
+    "type": "individual",
+    "emailVerified": true
+  },
+  {
+    "id": "sig-1796567844268",
+    "name": "Serra ergen",
+    "organization": "Memur",
+    "city": "İstanbul",
+    "date": "2026-12-06",
+    "type": "individual",
+    "emailVerified": true
+  },
+  {
+    "id": "sig-1796571888767",
+    "name": "guven su",
+    "organization": "avukat",
+    "city": "BALIKESİR",
+    "date": "2026-12-06",
+    "type": "individual",
+    "emailVerified": true
+  },
+  {
+    "id": "sig-1796579226158",
+    "name": "Mustafa başoğlu",
+    "city": "İzmir",
+    "date": "2026-12-06",
+    "type": "individual",
+    "emailVerified": true,
+    "organization": "Bireysel"
   }
 ];
 

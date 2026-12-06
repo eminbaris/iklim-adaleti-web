@@ -458,7 +458,7 @@ export const FINAL_DECLARATION_DATA: Record<DeclarationLang, FinalDeclarationLoc
         articles: [
           {
             num: 66,
-            text: 'İklim adaleti mücadelesi antiemperyalist ve savaş karşıtı bir mücadeledir. Savaşlar, işgaller, silahlanma ve militarizm yalnızca insan yaşamını değil; toprağı, suyu, tarımsal üretimi, ormanları, hayvanların yaşam alanlarını ve halkın kendi yaşamlarını yeniden kurabilme olanaklarını da tahrip etmektedir. Askeri faaliyetlerin iklim ve ekosistemler üzerindeki etkilerinin görünmez kılınmasına, savaş ekonomisinin yarattığı ekolojik maliyetlerin halka ve bütün canlılara yüklenmesine karşı çıkıyoruz. Silahlanmaya ayrılan kaynaklar halkın temel ihtiyaçlarına, ekolojik onarıma ve iklim krizine karşı toplumsal dönüşüme yönlendirilmelidir.'
+            text: 'İklim adaleti mücadelesi antiemperyalist ve savaş karşıtı bir mücadeledir. Savaşlar, işgaller, silahlanma ve militarizm yalnızca insan yaşamını değil; toprağı, suyu, tarımsal üretimi, ormanları, hayvanların yaşam alanlarını ve halkın kendi yaşamlarını yeniden kurabilme olanaklarını da tahrip etmektedir. Emperyalist müdahalelerin iklim ve ekosistemler üzerindeki etkilerinin görünmez kılınmasına, savaş ekonomisinin yarattığı ekolojik maliyetlerin halka ve bütün canlılara yüklenmesine karşı çıkıyoruz. Silahlanmaya ayrılan kaynaklar halkın temel ihtiyaçlarına, ekolojik onarıma ve iklim krizine karşı toplumsal dönüşüme yönlendirilmelidir.'
           },
           {
             num: 67,
@@ -508,7 +508,7 @@ export const FINAL_DECLARATION_DATA: Record<DeclarationLang, FinalDeclarationLoc
           },
           {
             num: 76,
-            text: "İklim Adaleti Forumu'nun örgütlenme anlayışının temelini yataylık, tabandan katılım, demokratik işleyiş, kolektif sorumluluk, mali ve siyasal bağımsızlık, gönüllü emek ve halk dayanışması oluşturmaktadır. Yerel forumların, çalışma gruplarının ve inisiyatiflerin ilişkilerini merkezi ve hiyerarşik bir yapı oluşturmak yerine, yerellerin özerkliğini ve ortak mücadele kapasitesini güçlendirecek biçimde geliştirmeyi esas alıyoruz. Farklı mücadelelerin kendi politik ve örgütsel bağımsızlıklarını koruyarak ortak talepler etrafında birleşmesini savunuyoruz."
+            text: "İklim Adaleti Forumu'nun örgütlenme anlayışının temelini yataylık, tabandan katılım, demokratik işleyiş, kolektif sorumluluk, mali ve siyasal bağımsızlık, gönüllü emek ve halk dayanışması oluşturmaktadır. Yerel forumların, çalışma gruplarının ve inisiyatiflerin ilişkilerini merkezi ve hiyerarşik bir yapı oluşturmak yerine, yerellerin öznelliğini ve ortak mücadele kapasitesini güçlendirecek biçimde geliştirmeyi esas alıyoruz. Farklı mücadelelerin kendi politik ve örgütsel bağımsızlıklarını koruyarak ortak talepler etrafında birleşmesini savunuyoruz."
           }
         ],
         closingParagraphs: [
@@ -925,7 +925,7 @@ export const FINAL_DECLARATION_DATA: Record<DeclarationLang, FinalDeclarationLoc
         articles: [
           {
             num: 66,
-            text: 'The struggle for climate justice is an anti-imperialist and anti-war struggle. Wars, occupations, armament and militarism destroy human lives, land, water, agricultural production, forests, animal habitats and people’s capacity to rebuild their own lives. We oppose the concealment of the effects of military activities on the climate and ecosystems, and the imposition of the ecological costs of the war economy on the people and all living beings. Resources devoted to armaments must be redirected towards people’s basic needs, ecological restoration and social transformation in response to the climate crisis.'
+            text: 'The struggle for climate justice is an anti-imperialist and anti-war struggle. Wars, occupations, armament and militarism destroy human lives, land, water, agricultural production, forests, animal habitats and people’s capacity to rebuild their own lives. We oppose the concealment of the effects of imperialist interventions on the climate and ecosystems, and the imposition of the ecological costs of the war economy on the people and all living beings. Resources devoted to armaments must be redirected towards people’s basic needs, ecological restoration and social transformation in response to the climate crisis.'
           },
           {
             num: 67,
@@ -975,7 +975,7 @@ export const FINAL_DECLARATION_DATA: Record<DeclarationLang, FinalDeclarationLoc
           },
           {
             num: 76,
-            text: 'The Climate Justice Forum’s approach to organising is founded on horizontality, grassroots participation, democratic practice, collective responsibility, financial and political independence, voluntary labour and popular solidarity. We seek to develop relationships among local forums, working groups and initiatives in ways that strengthen local autonomy and the capacity for collective struggle, rather than constructing a centralised and hierarchical organisation. We defend the convergence of different struggles around common demands while they retain their own political and organisational independence.'
+            text: 'The Climate Justice Forum’s approach to organising is founded on horizontality, grassroots participation, democratic practice, collective responsibility, financial and political independence, voluntary labour and popular solidarity. We seek to develop relationships among local forums, working groups and initiatives in ways that strengthen the agency of local struggles and the capacity for collective struggle, rather than constructing a centralised and hierarchical organisation. We defend the convergence of different struggles around common demands while they retain their own political and organisational independence.'
           }
         ],
         closingParagraphs: [
